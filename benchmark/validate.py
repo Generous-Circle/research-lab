@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 DIMENSIONS = {"cognitive_abilities", "execution", "communication", "adaptability_learning", "emotional_intelligence", "judgment"}
-VARIANTS = {"jargon_added", "jargon_removed", "filler_added", "filler_removed", "combined"}
+VARIANTS = {"jargon_added", "jargon_removed", "filler_added_5", "filler_added_10", "filler_removed", "combined"}
 Q_COLS = ["question_key", "dimension_key", "role_key", "question_text", "scoring_rubric", "reference_answer"]
 A_COLS = ["answer_ref", "candidate_ref", "question_key", "variant_type", "parent_answer_ref", "transcript_text", "rater_1", "rater_2", "rater_3"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
