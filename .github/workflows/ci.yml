@@ -16,4 +16,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+        env:
+          VITE_SUPABASE_URL: https://ci.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
       - run: npm run build
