@@ -17,6 +17,6 @@ jobs:
       - run: npm ci
       - run: npm test
         env:
-          VITE_SUPABASE_URL: https://ci.supabase.co
-          VITE_SUPABASE_PUBLISHABLE_KEY: ci-placeholder
+          VITE_SUPABASE_URL: https://example.supabase.co
+          VITE_SUPABASE_PUBLISHABLE_KEY: test-key
       - run: npm run build
