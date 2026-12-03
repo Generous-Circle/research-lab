@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BENCHMARK_FIXED } from "../benchmarkMode";
+import { BENCHMARK_FIXED, BENCHMARK_VERSION_NAME } from "../benchmarkMode";
 import { ModelCheckCell, ModelCheckHead } from "../modelCheck/RunsColumn";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
@@ -110,7 +110,12 @@ function NewRunCard() {
   const [err, setErr] = useState<string | null>(null);
 
   const usableScorers = (scorers.data?.scorer_versions ?? []).filter((s) => s.active && s.approved_at);
-  const versionRows = versions.data?.versions ?? [];
+  const allVersions = versions.data?.versions ?? [];
+  // Fixed-benchmark mode: only the benchmark version can be run.
+  const versionRows = BENCHMARK_FIXED
+    ? allVersions.filter((v) => (v.name ?? "").toLowerCase().includes(BENCHMARK_VERSION_NAME.toLowerCase()))
+    : allVersions;
+  const benchmarkMissing = BENCHMARK_FIXED && !versions.isLoading && versionRows.length === 0;
   // Default to the newest version and, when there is only one, the only scorer.
   const versionId = pickedVersionId || versionRows[0]?.id || "";
   const scorerId = pickedScorerId || (usableScorers.length === 1 ? usableScorers[0].id : "");
@@ -152,9 +157,22 @@ function NewRunCard() {
             <AlertDescription>Vetted has to approve the scorer for this study before runs can start.</AlertDescription>
           </Alert>
         )}
+        {benchmarkMissing && (
+          <Alert variant="destructive">
+            <AlertTitle>The fixed benchmark is not loaded yet</AlertTitle>
+            <AlertDescription>
+              No locked dataset version named "{BENCHMARK_VERSION_NAME}" exists in the backend. Ask an admin to load it.
+            </AlertDescription>
+          </Alert>
+        )}
         <div className="grid gap-4 md:grid-cols-3">
           <div className="space-y-1.5">
-            <Label>Dataset version</Label>
+            <Label>{BENCHMARK_FIXED ? "Dataset (fixed benchmark)" : "Dataset version"}</Label>
+            {BENCHMARK_FIXED && chosen ? (
+              <p className="h-10 flex items-center text-sm">
+                v{chosen.version_number} · {chosen.name} ({chosen.item_count} answers)
+              </p>
+            ) : (
             <Select value={versionId} onValueChange={setVersionId}>
               <SelectTrigger><SelectValue placeholder={versionRows.length ? "Choose" : "No locked versions yet"} /></SelectTrigger>
               <SelectContent>
@@ -165,6 +183,7 @@ function NewRunCard() {
                 ))}
               </SelectContent>
             </Select>
+            )}
           </div>
           <div className="space-y-1.5">
             <Label>Scorer</Label>
