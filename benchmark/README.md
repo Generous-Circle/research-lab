@@ -20,7 +20,7 @@ Two CSV files (templates in this folder):
 | `answer_ref` | Unique label for this answer or variant |
 | `candidate_ref` | Opaque label for the person (no names or emails) |
 | `question_key` | Must match a row in the questions file |
-| `variant_type` | `original`, `jargon_added`, `jargon_removed`, `filler_added`, `filler_removed` or `combined` |
+| `variant_type` | `original`, `jargon_added`, `jargon_removed`, `filler_added` (legacy), `filler_added_5`, `filler_added_10`, `filler_removed` or `combined` |
 | `parent_answer_ref` | Blank for originals; the original's `answer_ref` for a variant |
 | `transcript_text` | The answer as text |
 | `rater_1`, `rater_2`, `rater_3` | Human scores, 0 to 5. Fill on originals only; leave blank on variants |
