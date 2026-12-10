@@ -1,13 +1,4 @@
-// Where the Model check gets its numbers.
-//
-// Real data: NOT CONNECTED YET. A completed run needs per-dimension statistics
-// (see ModelCheckInput in types.ts): repeat ICC and identical share, kappa vs the
-// human average, rank correlation, content-removal and cross-dimension checks, and
-// per-variant score changes for a paired dataset. The Lab's current metrics call
-// returns pooled numbers, not per-dimension ones, so this needs either new metrics in
-// python/research_metrics (via a normal metric PR) or client-side computation from the
-// run's `export` items. Until then the check only runs on sample data, and only when
-// VITE_MODEL_CHECK_MOCK=true. With the flag off it renders nothing and shows no verdict.
+// Sample-only source for the Model Check demo. Real runs use BenchmarkModelCheck.
 
 import { MOCK_RUNS } from "./fixtures";
 import type { ModelCheckInput } from "./types";

@@ -4,7 +4,7 @@ import { analyse, VERDICT_TEXT } from "./rules";
 import { getModelCheckSource, MOCK_ENABLED } from "./source";
 import { StatusPill } from "./ui";
 
-/** "Model check" column for the Runs list. Renders nothing when the check has no data source. */
+/** Model Check links for completed benchmark runs and previews for the demo. */
 export function ModelCheckHead() {
   return <TableHead data-model-check-new>Model check</TableHead>;
 }
