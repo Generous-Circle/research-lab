@@ -71,7 +71,7 @@ export function RunsTab({ who }: { who: WhoAmI }) {
                       {r.completed_count}/{r.projected_calls}
                     </TableCell>
                     <TableCell><RunStatusBadge status={r.status} /></TableCell>
-                    <ModelCheckCell runId={r.id} completed={r.status === "completed"} />
+                    <ModelCheckCell runId={r.id} completed={r.status === "completed"} benchmark={r.dataset_kind === "benchmark"} />
                     <TableCell className="text-right">
                       <Button asChild size="sm" variant="outline">
                         <Link to={`/research-lab/runs/${r.id}`}>Open</Link>

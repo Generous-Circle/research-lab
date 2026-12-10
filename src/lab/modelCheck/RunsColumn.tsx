@@ -1,15 +1,18 @@
 import { TableCell, TableHead } from "@/components/ui/table";
+import { Link } from "react-router-dom";
 import { analyse, VERDICT_TEXT } from "./rules";
 import { getModelCheckSource, MOCK_ENABLED } from "./source";
 import { StatusPill } from "./ui";
 
-/** "Model check" column for the Runs list. Renders nothing when the check has no data source. */
+/** Model Check links for completed benchmark runs and previews for the demo. */
 export function ModelCheckHead() {
-  return MOCK_ENABLED ? <TableHead data-model-check-new>Model check</TableHead> : null;
+  return <TableHead data-model-check-new>Model check</TableHead>;
 }
 
-export function ModelCheckCell({ runId, completed }: { runId: string; completed: boolean }) {
-  if (!MOCK_ENABLED) return null;
+export function ModelCheckCell({ runId, completed, benchmark }: { runId: string; completed: boolean; benchmark: boolean }) {
+  if (!MOCK_ENABLED && completed && benchmark) {
+    return <TableCell><Link className="underline" to={`/research-lab/runs/${runId}/check`}>Model check</Link></TableCell>;
+  }
   const src = completed ? getModelCheckSource(runId) : null;
   if (!src || src.state !== "ready") return <TableCell data-model-check-new className="text-muted-foreground">—</TableCell>;
   const v = analyse(src.input).verdict;

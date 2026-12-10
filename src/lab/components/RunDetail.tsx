@@ -152,7 +152,11 @@ export function RunDetail({ runId, who }: { runId: string; who: WhoAmI }) {
         </Card>
       )}
 
-      {done && <ModelCheckCard runId={runId} />}
+      {done && (thisRun?.dataset_kind === "benchmark" ? (
+        <Button asChild variant="outline">
+          <Link to={`/research-lab/runs/${runId}/check`}>Open model check</Link>
+        </Button>
+      ) : <ModelCheckCard runId={runId} />)}
 
       {done && (
         <Card>
