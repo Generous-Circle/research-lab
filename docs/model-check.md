@@ -4,8 +4,8 @@ Pre-deployment check shown as the last step of a completed run: **Consistency te
 
 - Code: `src/lab/modelCheck/` (`rules.ts` pass lines and verdict, `reasons.ts` wording, `ModelCheck.tsx` pages, `source.ts` data).
 - Routes: `/research-lab/runs/:runId/check` and `/check/:metric` (consistency, alignment, validity, robustness, how-it-works).
-- Data: **not connected to real runs yet.** With `VITE_MODEL_CHECK_MOCK=true` it shows labelled sample data; otherwise the run page shows no card and the check page says it is not connected.
-- To connect: provide per-skill stats (`ModelCheckInput` in `types.ts`) from `python/research_metrics` or from run exports, then return them from `getModelCheckSource`. Validate on synthetic data with known bias first.
+- Completed benchmark runs use the authenticated `model_check` action on `fn_research_metrics`. It returns descriptive statistics against locked human scores and pairs variants with the original from the same repeat.
+- One-repeat runs cannot measure consistency. The benchmark has no construct-validity fixtures or deployment verdict. The optional `VITE_MODEL_CHECK_MOCK=true` demo still shows its labelled example checks.
 - Pass lines are set by the project team from the SoW; ICC and kappa bands (Koo and Li 2016, Landis and Koch 1977) should be verified against the sources.
 - Open: the Lab's "no overall pass/fail" principle must be agreed with VettedAI; paired datasets must be confirmed to need no human ratings for the variant side.
 

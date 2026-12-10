@@ -12,6 +12,8 @@ import { DataTab } from "./components/DataTab";
 import { RunsTab } from "./components/RunsTab";
 import { RunDetail } from "./components/RunDetail";
 import { ModelCheck } from "./modelCheck/ModelCheck";
+import { BenchmarkModelCheck } from "./modelCheck/BenchmarkModelCheck";
+import { MOCK_ENABLED } from "./modelCheck/source";
 import { BENCHMARK_FIXED } from "./benchmarkMode";
 import { ApiAccessTab } from "./components/ApiAccessTab";
 import { AdminTab } from "./components/AdminTab";
@@ -71,7 +73,7 @@ export default function ResearchLab() {
 
         {who.data && runId && !inCheck && <RunDetail runId={runId} who={who.data} />}
 
-        {who.data && runId && inCheck && <ModelCheck runId={runId} metric={metric} />}
+        {who.data && runId && inCheck && (MOCK_ENABLED ? <ModelCheck runId={runId} metric={metric} /> : <BenchmarkModelCheck runId={runId} />)}
 
         {who.data && !runId && (
           <>
