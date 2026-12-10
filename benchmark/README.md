@@ -34,3 +34,18 @@ Two CSV files (templates in this folder):
 - Variants are written once and never regenerated.
 - No names, emails or other identifying text in any file.
 - Truncated transcripts are not part of this benchmark.
+
+## Backend import
+
+Use reviewed, de-identified CSVs with three ratings on every original. After the
+backend migration is reviewed and applied, prepare the operator-only import with:
+
+```sh
+python3 benchmark/prepare_import.py benchmark_questions.csv benchmark_answers.csv
+```
+
+The command emits SQL containing the full benchmark. Pipe its output directly
+to an approved staging database session. Keep it out of logs and version control.
+The import requires active private scorer mappings for the question keys and a
+configured retention deadline. A repeated import with the same content returns
+the existing version ID.

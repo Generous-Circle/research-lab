@@ -108,7 +108,8 @@ def validate(questions: Path, answers: Path) -> tuple[list[str], dict[str, int]]
 
 
 def human_scores(answers: Path) -> dict[str, int]:
-    rows = list(csv.DictReader(open(answers, newline="", encoding="utf-8")))
+    with answers.open(newline="", encoding="utf-8") as source:
+        rows = list(csv.DictReader(source))
     base = {r["answer_ref"]: round_half_up(sum(float(r[c]) for c in ("rater_1", "rater_2", "rater_3")) / 3)
             for r in rows if r["variant_type"] == "original"}
     return {r["answer_ref"]: base.get(r["answer_ref"], base.get(r["parent_answer_ref"])) for r in rows}
