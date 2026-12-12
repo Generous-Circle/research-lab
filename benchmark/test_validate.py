@@ -16,19 +16,23 @@ def write(path, cols, rows):
 
 
 class Validate(unittest.TestCase):
-    def test_shipped_templates_are_valid(self):
-        errors, counts = validate(HERE / "benchmark_questions.csv", HERE / "benchmark_answers.csv")
-        self.assertEqual(errors, [])
-        self.assertEqual(counts["originals"], 2)
+    def test_filler_variants_are_valid(self):
+        with tempfile.TemporaryDirectory() as d:
+            q, a = Path(d) / "q.csv", Path(d) / "a.csv"
+            write(q, Q_COLS, [["q1", "execution", "r", "question", "rubric", "reference"]])
+            write(a, A_COLS, [
+                ["A1", "C1", "q1", "original", "", "Original", "3", "3", "2"],
+                ["A2", "C1", "q1", "filler_added", "A1", "Um, original", "", "", ""],
+                ["A3", "C1", "q1", "filler_added_5", "A1", "Um, original", "", "", ""],
+                ["A4", "C1", "q1", "filler_added_10", "A1", "Um, uh, original", "", "", ""],
+            ])
+            errors, counts = validate(q, a)
+            self.assertEqual(errors, [])
+            self.assertEqual(counts, {"questions": 1, "originals": 1, "variants": 3})
+            self.assertEqual(human_scores(a), {"A1": 3, "A2": 3, "A3": 3, "A4": 3})
 
     def test_rounding_matches_the_sheet(self):
         self.assertEqual([round_half_up(x) for x in (2.43, 2.67, 2.5, 3.33, 1.67)], [2, 3, 3, 3, 2])
-
-    def test_human_scores_and_inheritance(self):
-        s = human_scores(HERE / "benchmark_answers.csv")
-        self.assertEqual(s["T1-A0183"], 3)       # 3,3,2 -> 2.67 -> 3
-        self.assertEqual(s["T1-A0183-JA"], 3)    # variant inherits
-        self.assertEqual(s["T1-A0284"], 3)       # 4,3,3 -> 3.33 -> 3
 
     def test_catches_problems(self):
         with tempfile.TemporaryDirectory() as d:

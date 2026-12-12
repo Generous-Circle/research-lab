@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 DIMENSIONS = {"cognitive_abilities", "execution", "communication", "adaptability_learning", "emotional_intelligence", "judgment"}
-VARIANTS = {"jargon_added", "jargon_removed", "filler_added", "filler_removed", "combined"}
+VARIANTS = {"jargon_added", "jargon_removed", "filler_added", "filler_added_5", "filler_added_10", "filler_removed", "combined"}
 Q_COLS = ["question_key", "dimension_key", "role_key", "question_text", "scoring_rubric", "reference_answer"]
 A_COLS = ["answer_ref", "candidate_ref", "question_key", "variant_type", "parent_answer_ref", "transcript_text", "rater_1", "rater_2", "rater_3"]
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
@@ -108,7 +108,8 @@ def validate(questions: Path, answers: Path) -> tuple[list[str], dict[str, int]]
 
 
 def human_scores(answers: Path) -> dict[str, int]:
-    rows = list(csv.DictReader(open(answers, newline="", encoding="utf-8")))
+    with answers.open(newline="", encoding="utf-8") as source:
+        rows = list(csv.DictReader(source))
     base = {r["answer_ref"]: round_half_up(sum(float(r[c]) for c in ("rater_1", "rater_2", "rater_3")) / 3)
             for r in rows if r["variant_type"] == "original"}
     return {r["answer_ref"]: base.get(r["answer_ref"], base.get(r["parent_answer_ref"])) for r in rows}
